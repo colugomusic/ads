@@ -43,9 +43,11 @@ struct frame_idx     { int64_t value = 0; };
 [[nodiscard]] constexpr inline auto operator<=>(channel_idx lhs, channel_count rhs)               { return lhs.value <=> rhs.value; }
 [[nodiscard]] constexpr inline auto operator<=>(channel_idx lhs, channel_idx rhs)                 { return lhs.value <=> rhs.value; }
 [[nodiscard]] constexpr inline auto operator<=>(channel_idx lhs, concepts::arithmetic auto rhs)   { return lhs.value <=> static_cast<uint64_t>(rhs); }
-[[nodiscard]] constexpr inline auto operator<=>(concepts::arithmetic auto lhs, frame_count rhs)   { return lhs <=> rhs.value; }
+[[nodiscard]] constexpr inline auto operator<=>(std::integral auto lhs, frame_count rhs)          { return static_cast<uint64_t>(lhs) <=> rhs.value; }
+[[nodiscard]] constexpr inline auto operator<=>(std::floating_point auto lhs, frame_count rhs)    { return lhs <=> rhs.value; }
 [[nodiscard]] constexpr inline auto operator<=>(concepts::arithmetic auto lhs, frame_idx rhs)     { return static_cast<int64_t>(lhs) <=> rhs.value; }
-[[nodiscard]] constexpr inline auto operator<=>(frame_count lhs, concepts::arithmetic auto rhs)   { return lhs.value <=> rhs; }
+[[nodiscard]] constexpr inline auto operator<=>(frame_count lhs, std::integral auto rhs)          { return lhs.value <=> static_cast<uint64_t>(rhs); }
+[[nodiscard]] constexpr inline auto operator<=>(frame_count lhs, std::floating_point auto rhs)    { return lhs.value <=> rhs; }
 [[nodiscard]] constexpr inline auto operator<=>(frame_count lhs, frame_count rhs)                 { return lhs.value <=> rhs.value; }
 [[nodiscard]] constexpr inline auto operator<=>(frame_count lhs, frame_idx rhs)                   { return static_cast<int64_t>(lhs.value) <=> rhs.value; }
 [[nodiscard]] constexpr inline auto operator<=>(frame_idx lhs, concepts::arithmetic auto rhs)     { return lhs.value <=> static_cast<int64_t>(rhs); }
